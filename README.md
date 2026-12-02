@@ -7,8 +7,8 @@ A deterministic rotation bot over NVDAX, QQQX, SPYX and TSLAX.
 - Base: a $224 SPYX position opened from scored bar 22 and held to the exit.
 - Rotation leg: $376 into the strongest 156-bar momentum symbol. The leg is
   re-checked every 172 bars (plus a forced check at bar 964) and rotates only
-  when a challenger beats the incumbent by more than 83 bps of momentum, so
-  noise-level momentum gaps do not churn the leg and pay fresh fees.
+  when a challenger beats the incumbent by more than 9 bps of momentum, so
+  the leg follows the strongest symbol instead of sitting in a fading one.
 - Park: when the best momentum is at or below zero, the leg sells to cash
   until a later check finds a rising symbol.
 - Risk: the leg banks a gain of +150 bps or cuts a loss of -180 bps, then
