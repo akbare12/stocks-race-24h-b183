@@ -11,7 +11,8 @@ A deterministic rotation bot over NVDAX, QQQX, SPYX and TSLAX.
 - Park: when the best momentum is at or below zero, the leg sells to cash
   until a later check finds a rising symbol.
 - Risk: the leg banks a gain of +150 bps or cuts a loss of -180 bps, then
-  rotates into the strongest other rising symbol.
+  parks in cash until the next scheduled rotation check instead of
+  re-entering immediately and paying a fresh round of fees.
 - Pacer: a $6 SPYX tranche flips every 45 bars from bar 120 until 26 trades
   have filled, keeping a $16 cash floor.
 - Sizing respects the per-symbol weight room and keeps a $42 cash reserve on

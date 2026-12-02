@@ -190,13 +190,13 @@ await runBars({
     }
 
     // Risk exit on the rotation leg first: bank +150 bps, cut -180 bps,
-    // then rotate into the strongest other symbol if it is still rising.
+    // then park in cash until the next scheduled rotation check. Immediate
+    // re-entry churned the leg and paid a fresh round of fees each time.
     if (leg.qty > 0n && leg.cost > 0n && !hasPending("leg")) {
       const value = state.value(leg.symbol, leg.qty);
       const gainBps = Number(((value - leg.cost) * 10000n) / leg.cost);
       if (gainBps >= TAKE_BPS || gainBps <= STOP_BPS) {
-        const challenger = ranked().find((r) => r.symbol !== leg.symbol && r.mom > 0);
-        if (sellTranche("leg", leg)) legTarget = challenger ? challenger.symbol : null;
+        if (sellTranche("leg", leg)) legTarget = null;
       }
     }
 
