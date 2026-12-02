@@ -14,7 +14,7 @@ A deterministic rotation bot over NVDAX, QQQX, SPYX and TSLAX.
 - Risk: the leg banks a gain of +150 bps or cuts a loss of -180 bps, then
   parks in cash until the next scheduled rotation check instead of
   re-entering immediately and paying a fresh round of fees.
-- Pacer: a $3 SPYX tranche flips every 45 bars from bar 120 until 23 trades
+- Pacer: a $2 SPYX tranche flips every 45 bars from bar 120 until 21 trades
   have filled, keeping a $16 cash floor.
 - Sizing respects the per-symbol weight room and keeps a $42 cash reserve on
   main buys. Buys allow 60 bps slippage, sells 120 bps, sells use the full
